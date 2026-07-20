@@ -1,0 +1,42 @@
+<view class="dd-page">
+  <view class="dd-hero">
+    <image wx:if="{{dish && dish.imgPath}}" src="{{dish.imgPath}}" mode="aspectFill" class="dd-img" />
+    <view wx:else class="dd-emoji">{{emoji}}</view>
+  </view>
+
+  <view class="dd-info">
+    <view class="dd-name">{{dish.name || '菜品详情'}}</view>
+    <view class="dd-cat">{{dish.categoryName}}</view>
+    <view class="dd-price-row">
+      <view class="dd-price">{{dish.integral || 0}} <text class="dd-unit">积分</text></view>
+      <view class="dd-stock">库存 {{dish.stock || 0}} 份</view>
+    </view>
+  </view>
+
+  <view class="dd-section">
+    <view class="dd-sec-title">💡 兑换说明</view>
+    <view class="dd-sec-content">
+      <view class="dd-tip-item">• 完成任务赚取积分，即可兑换美味</view>
+      <view class="dd-tip-item">• 兑换后库存自动扣减</view>
+      <view class="dd-tip-item">• 可在「我的 - 兑换记录」查看历史</view>
+    </view>
+  </view>
+
+  <view class="dd-my-integral">
+    <text>我的积分：</text>
+    <text class="my-int-num">{{userIntegral}}</text>
+    <text wx:if="{{dish && userIntegral < dish.integral}}" class="not-enough">（还差 {{dish.integral - userIntegral}} 分）</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view wx:if="{{!isAdmin}}" class="dd-bottom-bar">
+    <view class="dd-btn-buy {{dish && dish.stock <= 0 ? 'disabled' : ''}}" bindtap="onRedeem" style="flex:1;text-align:center;">
+      {{dish && dish.stock <= 0 ? '已抢光' : '立即兑换'}}
+    </view>
+  </view>
+  <view wx:if="{{isAdmin}}" class="dd-bottom-bar">
+    <view class="dd-btn-cart" style="flex:1;text-align:center;background:#eee;color:#999;" bindtap="goMenu">
+      <text>👀 管理员预览模式</text>
+    </view>
+  </view>
+</view>

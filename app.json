@@ -1,0 +1,66 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/menu/menu",
+        "pages/earn/earn",
+        "pages/orders/orders",
+        "pages/profile/profile",
+        "pages/login/login",
+        "pages/pwd/pwd",
+        "pages/points-record/points-record",
+        "pages/dish-detail/dish-detail",
+        "pages/cart/cart",
+        "pages/admin/admin",
+        "pages/admin-category/admin-category",
+        "pages/admin-task/admin-task",
+        "pages/admin-dish/admin-dish",
+        "pages/admin-record/admin-record",
+        "pages/admin-users/admin-users",
+        "pages/admin-anniversary/admin-anniversary",
+        "pages/admin-homebg/admin-homebg",
+        "pages/admin-avatars/admin-avatars",
+        "pages/admin-requests/admin-requests",
+        "pages/admin-gencode/admin-gencode"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#FF8FA8",
+        "navigationBarTitleText": "情侣积分",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#FFF5F7"
+    },
+    "tabBar": {
+        "color": "#AAAAAA",
+        "selectedColor": "#FF6B8B",
+        "backgroundColor": "#FFFFFF",
+        "borderStyle": "white",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "首页",
+                "iconPath": "images/tab-home.png",
+                "selectedIconPath": "images/tab-home-active.png"
+            },
+            {
+                "pagePath": "pages/menu/menu",
+                "text": "兑换",
+                "iconPath": "images/tab-menu.png",
+                "selectedIconPath": "images/tab-menu-active.png"
+            },
+            {
+                "pagePath": "pages/earn/earn",
+                "text": "赚积分",
+                "iconPath": "images/tab-earn.png",
+                "selectedIconPath": "images/tab-earn-active.png"
+            },
+            {
+                "pagePath": "pages/profile/profile",
+                "text": "我的",
+                "iconPath": "images/tab-me.png",
+                "selectedIconPath": "images/tab-me-active.png"
+            }
+        ]
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json"
+}

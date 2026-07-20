@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">📷 情侣头像</view>
+    <view class="card-sub">分别上传「她」和「他」的头像，首页会替换掉默认头像</view>
+
+    <view class="avatar-row">
+      <view class="avatar-col">
+        <view class="role-tag girl">她 💗</view>
+        <view class="avatar-box" bindtap="onPickGirl">
+          <image wx:if="{{avatars.girl}}" src="{{avatars.girl}}" mode="aspectFill"></image>
+          <view wx:else class="avatar-placeholder">
+            <text class="big">＋</text>
+            <text>点击上传</text>
+          </view>
+        </view>
+        <view class="avatar-actions">
+          <view class="link" bindtap="onResetGirl">恢复默认</view>
+        </view>
+      </view>
+
+      <view class="avatar-col">
+        <view class="role-tag boy">他 💙</view>
+        <view class="avatar-box" bindtap="onPickBoy">
+          <image wx:if="{{avatars.boy}}" src="{{avatars.boy}}" mode="aspectFill"></image>
+          <view wx:else class="avatar-placeholder">
+            <text class="big">＋</text>
+            <text>点击上传</text>
+          </view>
+        </view>
+        <view class="avatar-actions">
+          <view class="link" bindtap="onResetBoy">恢复默认</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tips">
+      <view class="tips-title">📌 提示</view>
+      <view>· 建议使用正方形照片，显示效果最佳</view>
+      <view>· 图片会自动压缩，无需手动处理</view>
+      <view>· 上传后情侣双方都能在首页看到新头像</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,24 @@
+.container { padding: 24rpx; }
+.card { background: rgba(255,255,255,0.95); border-radius: 24rpx; padding: 32rpx 28rpx; box-shadow: 0 4rpx 16rpx rgba(255,143,168,0.12); }
+.card-title { font-size: 36rpx; font-weight: bold; color: #FF6B8B; }
+.card-sub { font-size: 24rpx; color: #999; margin-top: 8rpx; line-height: 1.6; }
+.avatar-row { display: flex; gap: 24rpx; margin-top: 32rpx; }
+.avatar-col { flex: 1; text-align: center; }
+.role-tag { display: inline-block; padding: 6rpx 20rpx; border-radius: 24rpx; color: #fff; font-size: 24rpx; font-weight: bold; margin-bottom: 16rpx; }
+.role-tag.girl { background: linear-gradient(135deg, #FF8FA8, #FF6B8B); }
+.role-tag.boy { background: linear-gradient(135deg, #6BB6FF, #4A90E2); }
+.avatar-box {
+  width: 280rpx; height: 280rpx; border-radius: 50%;
+  margin: 0 auto; overflow: hidden;
+  background: #FFF5F7; border: 4rpx dashed #FFD6E2;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-box image { width: 100%; height: 100%; }
+.avatar-placeholder { text-align: center; color: #FF6B8B; }
+.avatar-placeholder .big { display: block; font-size: 80rpx; font-weight: bold; }
+.avatar-placeholder text:last-child { font-size: 22rpx; }
+.avatar-actions { margin-top: 16rpx; }
+.link { display: inline-block; color: #FF6B8B; font-size: 24rpx; padding: 8rpx 24rpx; }
+.tips { margin-top: 40rpx; background: #FFF5F7; border-radius: 16rpx; padding: 24rpx; }
+.tips-title { font-size: 26rpx; font-weight: bold; color: #FF6B8B; margin-bottom: 8rpx; }
+.tips view { font-size: 24rpx; color: #666; line-height: 1.8; }

@@ -1,0 +1,19 @@
+.container { padding: 24rpx; }
+.card { background: rgba(255,255,255,0.95); border-radius: 24rpx; padding: 32rpx 28rpx; box-shadow: 0 4rpx 16rpx rgba(255,143,168,0.12); }
+.card-title { font-size: 36rpx; font-weight: bold; color: #FF6B8B; }
+.card-sub { font-size: 24rpx; color: #999; margin-top: 8rpx; line-height: 1.6; }
+.current { margin: 32rpx 0; padding: 28rpx 0; border-top: 2rpx dashed #FFD6E2; border-bottom: 2rpx dashed #FFD6E2; text-align: center; }
+.cur-label { font-size: 24rpx; color: #999; }
+.cur-date { font-size: 48rpx; font-weight: bold; color: #FF6B8B; margin-top: 8rpx; }
+.cur-days { font-size: 28rpx; color: #333; margin-top: 8rpx; }
+.cur-days .num { font-size: 40rpx; font-weight: bold; color: #FF284C; }
+.cur-by { font-size: 22rpx; color: #999; margin-top: 6rpx; }
+.form-label { font-size: 28rpx; color: #333; margin-bottom: 12rpx; font-weight: bold; }
+.picker { background: #FFF5F7; border: 2rpx solid #FFD6E2; padding: 24rpx; border-radius: 16rpx; font-size: 30rpx; color: #333; }
+.btn { display: block; width: 100%; padding: 24rpx; border-radius: 48rpx; font-size: 30rpx; font-weight: bold; border: none; margin-top: 24rpx; }
+.btn::after { border: none; }
+.btn-primary { background: linear-gradient(135deg, #FF8FA8, #FF6B8B); color: #fff; box-shadow: 0 6rpx 16rpx rgba(255,107,139,0.35); }
+.btn-primary[disabled] { opacity: 0.6; }
+.tips { margin-top: 40rpx; background: #FFF5F7; border-radius: 16rpx; padding: 24rpx; }
+.tips-title { font-size: 26rpx; font-weight: bold; color: #FF6B8B; margin-bottom: 8rpx; }
+.tips view { font-size: 24rpx; color: #666; line-height: 1.8; }

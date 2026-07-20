@@ -1,0 +1,123 @@
+<!--pages/login/login.wxml -->
+<view class="login-page">
+
+  <!-- ====== 步骤1：身份选择 ====== -->
+  <view wx:if="{{step === 'identity'}}" class="identity-step">
+    <view class="cute-header">
+      <view class="lh-icon" bindlongpress="onHeartLongPress">💕</view>
+      <view class="lh-title">情侣积分</view>
+      <view class="lh-sub">选择你的身份开始吧</view>
+    </view>
+    <view class="identity-cards">
+      <view class="id-card admin-card" bindtap="pickAdmin">
+        <view class="id-emoji">⚙️</view>
+        <view class="id-name">我是管理员</view>
+        <view class="id-desc">管理奖励、任务和审核</view>
+      </view>
+      <view class="id-card boy-card" bindtap="pickBoy">
+        <view class="id-emoji">💙</view>
+        <view class="id-name">我是男生</view>
+        <view class="id-desc">做任务 · 赚积分 · 兑换</view>
+      </view>
+      <view class="id-card girl-card" bindtap="pickGirl">
+        <view class="id-emoji">💗</view>
+        <view class="id-name">我是女生</view>
+        <view class="id-desc">做任务 · 赚积分 · 兑换</view>
+      </view>
+    </view>
+    <view class="footer-tip">已有管理员邀请码？选男生/女生加入 💌</view>
+  </view>
+
+  <!-- ====== 步骤2a：管理员 ====== -->
+  <view wx:if="{{step === 'admin'}}" class="form-step">
+    <view class="step-header">
+      <view class="back-btn" bindtap="backToIdentity">‹ 返回</view>
+      <view class="step-label">⚙️ 管理员</view>
+    </view>
+
+    <view wx:if="{{showInvite}}" class="invite-show">
+      <view class="is-label">📋 你的邀请码</view>
+      <view class="is-code">{{inviteCode}}</view>
+      <view class="is-hint">把邀请码发给你的另一半，让TA选择「男生」或「女生」加入</view>
+      <view class="is-hint2">已自动登录，跳转中...</view>
+    </view>
+
+    <view wx:else class="login-card">
+      <view class="tab-bar">
+        <view class="tab {{adminTab === 'login' ? 'tab-active' : ''}}" bindtap="switchAdminTab" data-tab="login">登录</view>
+        <view class="tab {{adminTab === 'register' ? 'tab-active' : ''}}" bindtap="switchAdminTab" data-tab="register">注册</view>
+      </view>
+
+      <view class="field">
+        <view class="field-label">👤 管理员账号</view>
+        <input class="input" placeholder="请输入管理员账号" placeholder-class="ph" value="{{adminUser}}" bindinput="onAdminUser" />
+      </view>
+      <view class="field">
+        <view class="field-label">🔒 密码</view>
+        <input class="input" password placeholder="请输入密码" placeholder-class="ph" value="{{adminPwd}}" bindinput="onAdminPwd" />
+      </view>
+      <view wx:if="{{adminTab === 'register'}}" class="field">
+        <view class="field-label">🎫 激活码</view>
+        <input class="input code-input" placeholder="请输入购买获得的激活码" placeholder-class="ph" value="{{adminActCode}}" bindinput="onAdminActCode" />
+      </view>
+
+      <button wx:if="{{adminTab === 'login'}}" class="btn primary-btn" bindtap="onAdminLogin" disabled="{{adminSubmitting}}">
+        {{adminSubmitting ? '登录中...' : '登 录'}}
+      </button>
+      <button wx:else class="btn primary-btn" bindtap="onAdminReg" disabled="{{adminSubmitting}}">
+        {{adminSubmitting ? '注册中...' : '注册并获取邀请码'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- ====== 步骤2b：男/女 ====== -->
+  <view wx:if="{{step === 'user'}}" class="form-step">
+    <view class="step-header">
+      <view class="back-btn" bindtap="backToIdentity">‹ 返回</view>
+      <view class="step-label">{{userGender === 'boy' ? '💙 男生' : '💗 女生'}}</view>
+    </view>
+
+    <view class="login-card">
+      <view class="tab-bar">
+        <view class="tab {{userTab === 'register' ? 'tab-active' : ''}}" bindtap="switchUserTab" data-tab="register">注册加入</view>
+        <view class="tab {{userTab === 'login' ? 'tab-active' : ''}}" bindtap="switchUserTab" data-tab="login">已有账号</view>
+      </view>
+
+      <!-- 注册 -->
+      <view wx:if="{{userTab === 'register'}}">
+        <view class="invite-hint-box">🔑 输入管理员给你的 6 位邀请码</view>
+        <view class="field">
+          <view class="field-label">🎫 邀请码</view>
+          <input class="input code-input" placeholder="6位邀请码" placeholder-class="ph" value="{{userInvite}}" bindinput="onUserInvite" maxlength="6" />
+        </view>
+        <view class="field">
+          <view class="field-label">👤 设置账号</view>
+          <input class="input" placeholder="取个好记的名字" placeholder-class="ph" value="{{userUser}}" bindinput="onUserUser" />
+        </view>
+        <view class="field">
+          <view class="field-label">🔒 设置密码</view>
+          <input class="input" password placeholder="至少 6 位密码" placeholder-class="ph" value="{{userPwd}}" bindinput="onUserPwd" />
+        </view>
+        <button class="btn primary-btn" bindtap="onUserReg" disabled="{{userSubmitting}}">
+          {{userSubmitting ? '注册中...' : '注册加入 💕'}}
+        </button>
+      </view>
+
+      <!-- 登录 -->
+      <view wx:else>
+        <view class="field">
+          <view class="field-label">👤 账号</view>
+          <input class="input" placeholder="输入你的账号" placeholder-class="ph" value="{{userUser}}" bindinput="onUserUser" />
+        </view>
+        <view class="field">
+          <view class="field-label">🔒 密码</view>
+          <input class="input" password placeholder="输入你的密码" placeholder-class="ph" value="{{userPwd}}" bindinput="onUserPwd" />
+        </view>
+        <button class="btn primary-btn" bindtap="onUserLogin" disabled="{{userSubmitting}}">
+          {{userSubmitting ? '登录中...' : '登 录'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+</view>

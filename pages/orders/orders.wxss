@@ -1,0 +1,17 @@
+.orders-page { min-height: 100vh; }
+.cute-header { background: linear-gradient(180deg,#FFD6E2,#FFB8C9); padding: 32rpx 32rpx 60rpx; color: #fff; }
+.lh-title { font-size: 40rpx; font-weight: bold; }
+.lh-sub { font-size: 24rpx; opacity: 0.9; margin-top: 8rpx; }
+.empty-state { text-align: center; padding: 200rpx 0 0; }
+.es-icon { font-size: 160rpx; opacity: 0.4; }
+.es-text { font-size: 32rpx; color: #666; margin-top: 24rpx; }
+.es-sub { font-size: 24rpx; color: #999; margin-top: 12rpx; }
+.empty { text-align: center; color: #999; padding: 100rpx 0; font-size: 26rpx; }
+.record-list { padding: 24rpx; }
+.record-card { display: flex; align-items: center; background: rgba(255,255,255,0.7); backdrop-filter: blur(10rpx); border-radius: 28rpx; padding: 24rpx; margin-bottom: 16rpx; border: 2rpx solid rgba(255,255,255,0.5); }
+.rc-emoji { width: 80rpx; height: 80rpx; background: linear-gradient(135deg,#FFE4D6,#FFD6E2); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 40rpx; margin-right: 20rpx; flex-shrink: 0; }
+.rc-info { flex: 1; min-width: 0; }
+.rc-content { font-size: 28rpx; color: #3A3A3A; font-weight: 500; }
+.rc-time { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.rc-delta { font-size: 32rpx; font-weight: bold; padding: 6rpx 16rpx; border-radius: 20rpx; }
+.rc-delta.minus { color: #FF284C; background: #FFE4E8; }

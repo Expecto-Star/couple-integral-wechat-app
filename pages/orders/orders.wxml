@@ -1,0 +1,22 @@
+<view class="orders-page">
+  <view class="cute-header">
+    <view class="lh-title">🍱 我的兑换</view>
+    <view class="lh-sub">共 {{orders.length}} 笔兑换</view>
+  </view>
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{orders.length === 0}}" class="empty-state">
+    <view class="es-icon">🍱</view>
+    <view class="es-text">还没有兑换记录</view>
+    <view class="es-sub">去点餐页选点喜欢的菜品吧</view>
+  </view>
+  <view wx:else class="record-list">
+    <view class="record-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="rc-emoji">🍱</view>
+      <view class="rc-info">
+        <view class="rc-content">{{item.dishName || item.summary || item.content}}<text wx:if="{{item.count > 1}}"> ×{{item.count}}</text></view>
+        <view class="rc-time">{{item.timeText}}</view>
+      </view>
+      <view class="rc-delta minus">-{{item.cost}}</view>
+    </view>
+  </view>
+</view>

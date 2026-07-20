@@ -1,0 +1,35 @@
+<!--pages/admin-gencode/admin-gencode.wxml -->
+<view class="page">
+
+  <!-- 密码验证 -->
+  <view wx:if="{{!authed}}" class="gate-card">
+    <view class="gate-title">🔐 卖家验证</view>
+    <view class="field">
+      <input class="input" password placeholder="请输入管理密码" value="{{pwdInput}}" bindinput="onPwdInput" />
+    </view>
+    <button class="btn" bindtap="checkPassword">验证</button>
+  </view>
+
+  <!-- 生成面板 -->
+  <view wx:else class="panel">
+    <view class="panel-title">🎫 生成激活码</view>
+    <view class="field-row">
+      <view class="field-label">生成数量</view>
+      <input class="input short" type="number" value="{{count}}" bindinput="onCountInput" />
+    </view>
+    <button class="btn primary-btn" bindtap="generate" disabled="{{generating}}">
+      {{generating ? '生成中...' : '生成激活码'}}
+    </button>
+
+    <!-- 结果 -->
+    <view wx:if="{{codes.length > 0}}" class="result">
+      <view class="result-title">✅ 新生成的激活码（请复制保存）</view>
+      <view class="code-list">
+        <view wx:for="{{codes}}" wx:key="*this" class="code-item">{{item}}</view>
+      </view>
+      <button class="btn copy-btn" bindtap="copyAll">📋 一键复制全部</button>
+      <view class="warn">⚠️ 离开页面后无法找回，请立即复制保存</view>
+    </view>
+  </view>
+
+</view>

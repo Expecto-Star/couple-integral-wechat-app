@@ -1,0 +1,40 @@
+/* admin-users.wxss */
+.au-page { padding: 24rpx 24rpx 120rpx; }
+.yellow-header {
+  background: linear-gradient(135deg, #FF8FA8, #FF6B8B);
+  color: #fff; text-align: center; padding: 40rpx;
+  border-radius: 32rpx; margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255,107,139,0.25);
+}
+.yh-title { font-size: 36rpx; font-weight: bold; }
+.yh-tip { font-size: 22rpx; opacity: 0.95; margin-top: 8rpx; }
+
+.au-list { }
+.au-card { background: rgba(255,255,255,0.95); border-radius: 24rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 4rpx 12rpx rgba(255,143,168,0.1); }
+.au-row { display: flex; align-items: center; }
+.au-avatar {
+  width: 90rpx; height: 90rpx; border-radius: 50%;
+  background: linear-gradient(135deg, #FFD89E, #FF8FA8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx; font-weight: bold; color: #fff;
+  margin-right: 20rpx; flex-shrink: 0;
+}
+.au-info { flex: 1; min-width: 0; }
+.au-name { font-size: 30rpx; font-weight: bold; color: #333; }
+.badge { font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 16rpx; margin-left: 8rpx; font-weight: normal; }
+.badge-hot { background: linear-gradient(135deg, #FFD89E, #FF8FA8); color: #fff; }
+.au-integral { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.au-actions { display: flex; flex-direction: column; gap: 8rpx; flex-shrink: 0; }
+.link { color: #FF6B8B; font-size: 24rpx; padding: 4rpx 12rpx; }
+.link.danger { color: #FF4444; }
+
+.au-add { background: rgba(255,255,255,0.95); border-radius: 24rpx; padding: 28rpx 24rpx; margin-top: 16rpx; box-shadow: 0 4rpx 12rpx rgba(255,143,168,0.1); }
+.card-title { font-size: 30rpx; font-weight: bold; color: #FF6B8B; margin-bottom: 20rpx; }
+.input { background: #FFF5F7; border: 2rpx solid #FFD6E2; border-radius: 16rpx; padding: 28rpx 32rpx; font-size: 36rpx; line-height: 52rpx; height: 108rpx; margin-bottom: 16rpx; box-sizing: border-box; width: 100%; color: #333; }
+.btn { padding: 22rpx; border-radius: 48rpx; font-size: 28rpx; font-weight: bold; border: none; }
+.btn::after { border: none; }
+.btn-primary { background: linear-gradient(135deg, #FF8FA8, #FF6B8B); color: #fff; box-shadow: 0 6rpx 16rpx rgba(255,107,139,0.3); }
+.btn-block { width: 100%; }
+.au-tip { font-size: 22rpx; color: #999; margin-top: 16rpx; line-height: 1.5; }
+
+.empty { text-align: center; color: #999; padding: 60rpx 0; font-size: 26rpx; }

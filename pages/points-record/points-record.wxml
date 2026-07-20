@@ -1,0 +1,18 @@
+<view class="pr-page">
+  <view class="cute-header">
+    <view class="lh-title">📒 积分流水</view>
+    <view class="lh-sub">共 {{records.length}} 条记录</view>
+  </view>
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{records.length === 0}}" class="empty">暂无积分记录</view>
+  <view wx:else class="record-list">
+    <view class="record-card" wx:for="{{records}}" wx:key="_id">
+      <view class="rc-emoji">{{item.emoji}}</view>
+      <view class="rc-info">
+        <view class="rc-content">{{item.content}}</view>
+        <view class="rc-time">{{item.timeText}}</view>
+      </view>
+      <view class="rc-delta {{item.delta >= 0 ? 'plus' : 'minus'}}">{{item.delta >= 0 ? '+' : ''}}{{item.delta}}</view>
+    </view>
+  </view>
+</view>

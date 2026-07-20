@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="filter card">
+    <text class="chip {{filter==='pending'?'chip-active':''}}" bindtap="setFilter" data-v="pending">待审核</text>
+    <text class="chip {{filter==='approved'?'chip-active':''}}" bindtap="setFilter" data-v="approved">已通过</text>
+    <text class="chip {{filter==='rejected'?'chip-active':''}}" bindtap="setFilter" data-v="rejected">已驳回</text>
+    <text class="chip {{filter==='all'?'chip-active':''}}" bindtap="setFilter" data-v="all">全部</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{requests.length === 0}}" class="empty">
+    <text class="big">🍃</text>
+    <text>暂无{{filterText}}</text>
+  </view>
+
+  <view wx:else>
+    <view class="req-card card" wx:for="{{requests}}" wx:key="_id">
+      <view class="req-row">
+        <view class="req-left">
+          <view class="who-avatar {{item.performer}}">
+            {{item.performer === 'girl' ? '她' : (item.performer === 'boy' ? '他' : '?')}}
+          </view>
+          <view class="req-info">
+            <view class="user-name">
+              <text class="who-tag {{item.performer}}">{{item.performerLabel}}</text>
+              申请「{{item.taskName}}」
+            </view>
+            <view class="req-time">{{item.timeText}}</view>
+          </view>
+        </view>
+        <view class="req-right">
+          <text class="integral-badge">+{{item.integral}}</text>
+        </view>
+      </view>
+
+      <view class="req-actions" wx:if="{{item.status === 'pending'}}">
+        <button class="btn btn-reject" data-id="{{item._id}}" data-item="{{item}}" bindtap="onReject">驳回</button>
+        <button class="btn btn-approve" data-id="{{item._id}}" data-item="{{item}}" bindtap="onApprove">通过 +{{item.integral}}</button>
+      </view>
+      <view wx:else class="req-result">
+        <text class="result-label {{item.status === 'approved' ? 'ok' : 'no'}}">
+          {{item.status === 'approved' ? '✓ 已通过' : '✗ 已驳回'}}
+        </text>
+        <text class="result-by">{{item.processedAtText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

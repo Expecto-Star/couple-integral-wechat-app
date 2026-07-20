@@ -1,0 +1,53 @@
+<!--admin-task.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">{{editing ? '编辑任务' : '新增任务'}}</view>
+    <input class="input" placeholder="任务 ID（如 T04）" value="{{form.taskId}}"
+           bindinput="onId" />
+    <input class="input" placeholder="任务名称（如 倒垃圾）" value="{{form.name}}"
+           bindinput="onName" />
+    <input class="input" type="number" placeholder="奖励积分（如 20）" value="{{form.integral}}"
+           bindinput="onIntegral" />
+
+    <view class="cover-row">
+      <view class="cover-label">封面图（可选，不传则用 emoji）</view>
+      <view class="cover-preview" bindtap="onPickImg">
+        <image wx:if="{{form.imgPath}}" src="{{form.imgPath}}" mode="aspectFill"></image>
+        <view wx:else class="cover-empty">
+          <text class="big">＋</text>
+          <text>点击上传</text>
+        </view>
+      </view>
+      <view class="cover-actions" wx:if="{{form.imgPath}}">
+        <view class="link" bindtap="onClearImg">清除图片</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="onReset">清空</button>
+      <button class="btn btn-primary" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">已有任务（{{list.length}}）</view>
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="empty">还没有任务</view>
+    <view wx:else>
+      <view class="item" wx:for="{{list}}" wx:key="_id">
+        <image wx:if="{{item.imgPath}}" class="thumb" src="{{item.imgPath}}" mode="aspectFill"></image>
+        <view wx:else class="thumb thumb-emoji">{{item.icon}}</view>
+        <view class="info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-meta">{{item.taskId}} · 奖励 +{{item.integral}}</view>
+        </view>
+        <view class="item-actions">
+          <text class="link" data-item="{{item}}" bindtap="onEdit">编辑</text>
+          <text class="link danger" data-id="{{item._id}}" bindtap="onDelete">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

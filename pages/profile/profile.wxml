@@ -1,0 +1,137 @@
+<view class="container">
+  <!-- 已登录用户信息 -->
+  <view class="top card" wx:if="{{userInfo}}">
+    <view class="avatar">
+      <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <text wx:else>{{userInfo.avatarEmoji || '💕'}}</text>
+    </view>
+    <view class="info">
+      <view class="name">
+        {{userInfo.username}}
+        <text wx:if="{{isAdmin}}" class="role-badge admin-badge">⚙️ 管理员</text>
+        <text wx:elif="{{userInfo.gender === 'boy'}}" class="role-badge boy-badge">💙 男生</text>
+        <text wx:elif="{{userInfo.gender === 'girl'}}" class="role-badge girl-badge">💗 女生</text>
+      </view>
+      <view wx:if="{{!isAdmin}}" class="integral">余额：<text class="num">{{userInfo.integral || 0}}</text> 积分</view>
+      <view class="edit" bindtap="onEditAvatar">📷 更换头像</view>
+    </view>
+  </view>
+
+  <!-- 配对状态 -->
+  <view wx:if="{{pairStatus && !pairStatus.isComplete && isAdmin}}" class="pair-card">
+    <view class="pair-title">📋 邀请码</view>
+    <view class="pair-code">{{pairStatus.inviteCode}}</view>
+    <view class="pair-actions">
+      <view class="pair-btn" bindtap="onCopyInvite">📋 复制邀请码</view>
+      <view class="pair-btn pair-btn-warn" bindtap="onRegenInvite">🔄 重新生成</view>
+    </view>
+    <view class="pair-hint">把邀请码发给你的另一半，让TA选择「男生」或「女生」加入</view>
+  </view>
+
+  <view wx:if="{{pairStatus && pairStatus.isComplete && isAdmin}}" class="pair-card pair-ok">
+    <view class="pair-title">✅ 配对完成</view>
+    <view class="pair-detail">
+      <text wx:if="{{pairStatus.hasBoy}}">💙 {{pairStatus.boyName}}</text>
+      <text wx:if="{{pairStatus.hasBoy && pairStatus.hasGirl}}"> · </text>
+      <text wx:if="{{pairStatus.hasGirl}}">💗 {{pairStatus.girlName}}</text>
+    </view>
+    <view class="pair-hint">邀请码：{{pairStatus.inviteCode}}</view>
+  </view>
+
+  <view wx:if="{{pairStatus && !pairStatus.isComplete && !isAdmin}}" class="pair-card pair-wait">
+    <view class="pair-title">⏳ 等待配对</view>
+    <view class="pair-detail">等待 {{userInfo.gender === 'boy' ? '女生 💗' : '男生 💙'}} 加入...</view>
+  </view>
+
+  <view wx:if="{{pairStatus && pairStatus.isComplete && !isAdmin}}" class="pair-card pair-ok">
+    <view class="pair-title">✅ 已配对</view>
+    <view class="pair-detail">
+      <text wx:if="{{pairStatus.partnerName}}">对象：{{pairStatus.partnerName}} 💕</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stat-row" wx:if="{{userInfo && !isAdmin}}">
+    <view class="stat-card">
+      <view class="stat-num">{{myOrders || 0}}</view>
+      <view class="stat-label">兑换记录</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{myTasks || 0}}</view>
+      <view class="stat-label">完成任务</view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="menu-card" wx:if="{{userInfo && !isAdmin}}">
+    <view class="menu-item" bindtap="goOrders">
+      <text class="menu-emoji">🍱</text>
+      <view class="menu-info"><view class="menu-label">兑换记录</view><view class="menu-sub">查看历史兑换</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goRecords">
+      <text class="menu-emoji">📒</text>
+      <view class="menu-info"><view class="menu-label">积分流水</view><view class="menu-sub">所有积分变动</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPwd">
+      <text class="menu-emoji">🔒</text>
+      <view class="menu-info"><view class="menu-label">修改密码</view><view class="menu-sub">保护账号安全</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onSwitchAccount">
+      <text class="menu-emoji">🔁</text>
+      <view class="menu-info"><view class="menu-label">切换账号</view><view class="menu-sub">登录其他账号</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onLogout">
+      <text class="menu-emoji">🚪</text>
+      <view class="menu-info"><view class="menu-label menu-danger">退出登录</view><view class="menu-sub">清除登录态</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onDeleteAccount">
+      <text class="menu-emoji">💣</text>
+      <view class="menu-info"><view class="menu-label menu-danger">注销账号</view><view class="menu-sub">删除账号及所有数据，不可恢复</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 管理员菜单 -->
+  <view class="menu-card" wx:if="{{userInfo && isAdmin}}">
+    <view class="menu-item" bindtap="goAdmin">
+      <text class="menu-emoji">⚙️</text>
+      <view class="menu-info"><view class="menu-label">管理后台</view><view class="menu-sub">管理任务、商品、纪念日、头像</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPwd">
+      <text class="menu-emoji">🔒</text>
+      <view class="menu-info"><view class="menu-label">修改密码</view><view class="menu-sub">保护账号安全</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onSwitchAccount">
+      <text class="menu-emoji">🔁</text>
+      <view class="menu-info"><view class="menu-label">切换账号</view><view class="menu-sub">登录其他账号</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onLogout">
+      <text class="menu-emoji">🚪</text>
+      <view class="menu-info"><view class="menu-label menu-danger">退出登录</view><view class="menu-sub">清除登录态</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onDeleteAccount">
+      <text class="menu-emoji">💣</text>
+      <view class="menu-info"><view class="menu-label menu-danger">注销账号</view><view class="menu-sub">删除账号及所有数据，不可恢复</view></view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="login-prompt" wx:else>
+    <view class="lp-icon">👋</view>
+    <view class="lp-text">登录开启积分之旅</view>
+    <view class="btn btn-primary lp-btn" bindtap="goLogin">选择身份登录</view>
+    <view class="lp-hint">管理员 / 男生 / 女生，选择你的身份开始吧 💕</view>
+  </view>
+
+  <view class="footer">© 情侣积分 · 用心生活 💕</view>
+</view>

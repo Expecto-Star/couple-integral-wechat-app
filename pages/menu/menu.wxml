@@ -1,0 +1,42 @@
+<!--menu.wxml-->
+<view class="menu-page">
+  <view class="cute-header">
+    <view class="mh-row">
+      <view class="emoji-avatar">🛍️</view>
+    </view>
+    <view wx:if="{{!isAdmin}}" class="integral-card">
+      <view class="ic-label">💎 我的积分</view>
+      <view class="coin-big">{{integral}}</view>
+      <view class="ic-tip">用积分换好物 · 享受生活 ✨</view>
+    </view>
+    <view wx:if="{{isAdmin}}" class="integral-card">
+      <view class="ic-label">👀 管理员预览模式</view>
+      <view class="coin-big">⚙️</view>
+      <view class="ic-tip">只能浏览，不能兑换。去管理后台修改奖励吧 ✨</view>
+    </view>
+  </view>
+  <scroll-view scroll-x class="cat-scroll">
+    <view class="cat-item {{activeCat === '' ? 'cat-active' : ''}}}" data-id="" bindtap="selectCategory">全部</view>
+    <view wx:for="{{categories}}" wx:key="categoryId" class="cat-item {{activeCat === item.categoryId ? 'cat-active' : ''}}}" data-id="{{item.categoryId}}" bindtap="selectCategory">{{item.name}}</view>
+  </scroll-view>
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{filteredDishes.length === 0}}" class="empty">该菜系下还没有商品</view>
+  <view wx:else class="masonry">
+    <view class="item" wx:for="{{filteredDishes}}" wx:key="_id" bindtap="onDishTap" data-id="{{item._id}}">
+      <view class="item-emoji" style="background:{{item.color}}">
+            <image wx:if="{{item.imgPath}}" src="{{item.imgPath}}" mode="aspectFill" class="item-img" />
+            <text wx:else>{{item.emoji}}</text>
+          </view>
+      <view class="item-title">{{item.name}}</view>
+      <view class="item-meta">{{item.categoryName}} · 库存 {{item.stock}}</view>
+      <view class="item-price">
+        <text class="item-price-text">{{item.integral}} 分</text>
+        <button class="item-btn {{item.stock <= 0 ? 'item-btn-disabled' : ''}}" data-dishid="{{item._id}}" data-stock="{{item.stock}}" catch:tap="onDirectRedeem">{{item.stock <= 0 ? '已抢光' : '立即兑换'}}</button>
+      </view>
+    </view>
+  </view>
+  <view class="confetti-host" wx:if="{{confettiShow}}">
+    <view wx:for="{{confettiList}}" wx:key="*this" class="confetti" style="left:{{item.x}}rpx;animation-delay:{{item.delay}}ms;">{{item.emoji}}</view>
+  </view>
+  <view style="height:120rpx;"></view>
+</view>

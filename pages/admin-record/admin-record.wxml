@@ -1,0 +1,27 @@
+<!--admin-record.wxml-->
+<view class="container">
+  <view class="filter card">
+    <text class="chip {{type === 'all' ? 'chip-active' : ''}}" bindtap="setType" data-v="all">全部</text>
+    <text class="chip {{type === 'task' ? 'chip-active' : ''}}" bindtap="setType" data-v="task">赚积分</text>
+    <text class="chip {{type === 'order' ? 'chip-active' : ''}}" bindtap="setType" data-v="order">兑换</text>
+    <text class="chip {{type === 'admin' ? 'chip-active' : ''}}" bindtap="setType" data-v="admin">管理</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{records.length === 0}}" class="empty">暂无记录</view>
+
+  <view wx:else>
+    <view class="rec-card card" wx:for="{{records}}" wx:key="_id">
+      <view class="rec-row">
+        <view class="rec-info">
+          <view class="rec-user">{{item.username}}</view>
+          <view class="rec-content">{{item.content}}</view>
+        </view>
+        <text class="rec-delta {{item.delta >= 0 ? 'plus' : 'minus'}}">
+          {{item.delta >= 0 ? '+' : ''}}{{item.delta}}
+        </text>
+      </view>
+      <view class="rec-meta">{{item.timeText}} · {{item.typeLabel}}</view>
+    </view>
+  </view>
+</view>

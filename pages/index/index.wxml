@@ -1,0 +1,82 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <image wx:if="{{bgImg}}" class="bg-img" src="{{bgImg}}" mode="aspectFill" />
+  <view wx:else class="bg-default"></view>
+  <view class="bg-mask"></view>
+
+  <view class="header">
+    <view class="role-badge-row" wx:if="{{userInfo}}">
+      <view wx:if="{{isAdmin}}" class="role-tag admin-tag">⚙️ 管理员</view>
+      <view wx:elif="{{isUser && userInfo.gender === 'boy'}}" class="role-tag boy-tag">💙 男生</view>
+      <view wx:elif="{{isUser && userInfo.gender === 'girl'}}" class="role-tag girl-tag">💗 女生</view>
+    </view>
+
+    <view class="header-actions" wx:if="{{isAdmin}}">
+      <view class="action-btn" bindtap="goEditAvatars">📷 头像</view>
+      <view class="action-btn" bindtap="goEditBg">🖼 背景</view>
+      <view class="action-btn" bindtap="goAdmin">⚙️ 管理</view>
+    </view>
+
+    <view class="avatars">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{avatars.girl}}" mode="aspectFill" bindtap="onTapAvatarGirl" />
+        <view class="avatar-label">她 💗</view>
+      </view>
+      <view class="heart-wrap"><view class="heart">❤️</view></view>
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{avatars.boy}}" mode="aspectFill" bindtap="onTapAvatarBoy" />
+        <view class="avatar-label">他 💙</view>
+      </view>
+    </view>
+
+    <view class="days-card">
+      <view class="days-num">{{days}}</view>
+      <view class="days-label">在一起的天数</view>
+      <view class="anniversary">自 {{anniversaryDate}} 起 · {{setByText}}</view>
+    </view>
+
+    <view wx:if="{{pairStatus && !pairStatus.isComplete}}" class="pair-hint">
+      <text wx:if="{{isAdmin}}">⏳ 等待双方加入：邀请码 <text class="ph-code">{{pairStatus.inviteCode}}</text></text>
+      <text wx:else>⏳ 等待 {{userInfo.gender === 'boy' ? '女生' : '男生'}} 加入...</text>
+    </view>
+
+    <view wx:if="{{isUser}}" class="integral-tag">
+      <text class="integral-icon">💰</text>
+      <text>我的积分：<text class="integral-num">{{integral || 0}}</text></text>
+    </view>
+
+    <view class="quick-entries" wx:if="{{isUser}}">
+      <view class="q-entry" bindtap="goEarn"><view class="qe-icon">🎯</view><view class="qe-text">赚积分</view></view>
+      <view class="q-entry" bindtap="goMenu"><view class="qe-icon">🛍️</view><view class="qe-text">兑换商城</view></view>
+    </view>
+    <view class="quick-entries" wx:if="{{isAdmin}}">
+      <view class="q-entry" bindtap="goAdmin"><view class="qe-icon">⚙️</view><view class="qe-text">管理后台</view></view>
+      <view class="q-entry" bindtap="goMenu"><view class="qe-icon">🍱</view><view class="qe-text">预览菜品</view></view>
+    </view>
+  </view>
+
+  <!-- 留言板 -->
+  <view class="msg-section" wx:if="{{userInfo}}">
+    <view class="msg-title">💬 留言板</view>
+
+    <view wx:if="{{messages.length === 0}}" class="msg-empty">还没有留言，来说点什么吧 💕</view>
+
+    <view class="msg-list" wx:else>
+      <view class="msg-item" wx:for="{{messages}}" wx:key="_id">
+        <view class="msg-head">
+          <text class="msg-badge">{{item.badge}}</text>
+          <text class="msg-user">{{item.username}}</text>
+          <text class="msg-time">{{item.timeText}}</text>
+        </view>
+        <view class="msg-body">{{item.content}}</view>
+      </view>
+    </view>
+
+    <view class="msg-input-row">
+      <input class="msg-input" placeholder="说点什么..." placeholder-class="msg-ph" value="{{msgInput}}" bindinput="onMsgInput" maxlength="200" confirm-type="send" bindconfirm="onPostMsg" />
+      <view class="msg-send {{posting ? 'disabled' : ''}}" bindtap="onPostMsg">{{posting ? '..' : '发送'}}</view>
+    </view>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

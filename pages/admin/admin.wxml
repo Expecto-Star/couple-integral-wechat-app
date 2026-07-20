@@ -1,0 +1,50 @@
+<!--admin.wxml-->
+<view class="container">
+  <view class="header card">
+    <view class="title">⚙️ 管理后台</view>
+    <view class="welcome">欢迎，{{userInfo.username}} 💕</view>
+  </view>
+
+  <view class="grid">
+    <view class="grid-card card" bindtap="goAnniversary">
+      <view class="emoji">💖</view>
+      <view class="name">纪念日</view>
+      <view class="count">{{anniversaryText}}</view>
+    </view>
+    <view class="grid-card card" bindtap="goAvatars">
+      <view class="emoji">📷</view>
+      <view class="name">情侣头像</view>
+      <view class="count">点击替换</view>
+    </view>
+    <view class="grid-card card" bindtap="goHomeBg">
+      <view class="emoji">🖼</view>
+      <view class="name">首页背景</view>
+      <view class="count">{{bgText}}</view>
+    </view>
+    <view class="grid-card card" bindtap="goRequests">
+      <view class="emoji">📥</view>
+      <view class="name">任务审核</view>
+      <view class="count">{{pendingText}}</view>
+    </view>
+    <view class="grid-card card" bindtap="goCategory">
+      <view class="emoji">📂</view>
+      <view class="name">菜系管理</view>
+      <view class="count">共 {{stats.category}} 个</view>
+    </view>
+    <view class="grid-card card" bindtap="goTask">
+      <view class="emoji">🎯</view>
+      <view class="name">任务管理</view>
+      <view class="count">共 {{stats.task}} 个</view>
+    </view>
+    <view class="grid-card card" bindtap="goDish">
+      <view class="emoji">🍱</view>
+      <view class="name">菜品管理</view>
+      <view class="count">共 {{stats.dish}} 道</view>
+    </view>
+    <view class="grid-card card" bindtap="goRecord">
+      <view class="emoji">📒</view>
+      <view class="name">积分记录</view>
+      <view class="count">查看全部</view>
+    </view>
+  </view>
+</view>

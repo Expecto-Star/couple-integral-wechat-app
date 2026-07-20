@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">💖 恋爱纪念日</view>
+    <view class="card-sub">设置你们在一起的纪念日，首页会自动显示「在一起 N 天」</view>
+
+    <view class="current">
+      <view class="cur-label">当前纪念日</view>
+      <view class="cur-date">{{anniversary.date}}</view>
+      <view class="cur-days">已在一起 <text class="num">{{days}}</text> 天</view>
+      <view class="cur-by" wx:if="{{anniversary.setBy !== ''}}">由 {{anniversary.setBy}} 设置 · {{updatedAtText}}</view>
+      <view class="cur-by" wx:else>系统默认值</view>
+    </view>
+
+    <view class="form">
+      <view class="form-label">新的纪念日</view>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">
+          {{form.date || '点击选择日期'}}
+        </view>
+      </picker>
+
+      <button class="btn btn-primary" bindtap="onSave" disabled="{{saving}}">保存纪念日</button>
+    </view>
+
+    <view class="tips">
+      <view class="tips-title">📌 提示</view>
+      <view>· 修改后所有人首页立即生效</view>
+      <view>· 纪念日只能由已登录账号修改</view>
+    </view>
+  </view>
+</view>

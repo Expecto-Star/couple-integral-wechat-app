@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">🖼 首页背景图</view>
+    <view class="card-sub">设置后情侣双方打开首页都能看到，建议使用 750×1000 左右的照片</view>
+
+    <view class="preview-wrap">
+      <view class="preview-label">当前背景</view>
+      <view class="preview">
+        <image wx:if="{{currentBg}}" src="{{currentBg}}" mode="aspectFill" class="preview-img" />
+        <view wx:else class="preview-fallback">
+          <text class="emoji">🎀</text>
+          <text>默认渐变背景</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="btn btn-primary" bindtap="onPick">从相册选图</button>
+      <button class="btn btn-warn" bindtap="onClear" wx:if="{{currentBg}}">恢复默认渐变</button>
+    </view>
+
+    <view class="tips">
+      <view class="tips-title">📌 提示</view>
+      <view>· 建议使用竖版图片（750×1000 左右），显示比例最佳</view>
+      <view>· 图片会自动压缩上传，无需手动处理</view>
+      <view>· 背景图存储在云端，换手机登录后也会同步显示</view>
+    </view>
+  </view>
+</view>

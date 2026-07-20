@@ -1,0 +1,49 @@
+<view class="cart-page">
+  <view class="cute-header">
+    <view class="lh-title">🛒 我的购物车</view>
+    <view class="lh-sub">共 {{totalCount}} 件商品</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{empty && !loading}}" class="empty-state">
+    <view class="es-icon">🛒</view>
+    <view class="es-text">购物车空空的~</view>
+    <view class="es-sub">去兑换页挑点好吃的吧</view>
+    <view class="es-btn" bindtap="goMenu">去逛逛</view>
+  </view>
+
+  <!-- 购物车列表 -->
+  <view wx:if="{{!empty && !loading}}" class="cart-list">
+    <view class="cart-item" wx:for="{{items}}" wx:key="dishId">
+      <view class="item-emoji">{{item.emoji}}</view>
+      <view class="item-info">
+        <view class="item-name">{{item.dish.name}}</view>
+        <view class="item-cat">{{item.dish.categoryName}}</view>
+        <view class="item-integral">{{item.dish.integral}} 积分 / 份</view>
+      </view>
+      <view class="item-right">
+        <view class="stepper">
+          <view class="step-btn minus" bindtap="onMinus" data-dishid="{{item.dishId}}" data-count="{{item.count}}">−</view>
+          <view class="step-num">{{item.count}}</view>
+          <view class="step-btn plus" bindtap="onPlus" data-dishid="{{item.dishId}}" data-count="{{item.count}}" data-stock="{{item.dish.stock}}">+</view>
+        </view>
+        <view class="item-subtotal">小计 {{item.subtotal}} 积分</view>
+      </view>
+    </view>
+
+    <view class="cart-actions">
+      <view class="clear-btn" bindtap="onClear">🗑 清空</view>
+    </view>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view wx:if="{{!empty}}" class="checkout-bar">
+    <view class="ck-left">
+      <view class="ck-label">合计</view>
+      <view class="ck-integral">{{totalIntegral}} 积分</view>
+    </view>
+    <view class="ck-btn" bindtap="onCheckout">
+      立即兑换 ({{totalCount}})
+    </view>
+  </view>
+</view>

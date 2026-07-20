@@ -1,0 +1,63 @@
+<!--admin-dish.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">{{editing ? '编辑菜品' : '新增菜品'}}</view>
+
+    <picker mode="selector" range="{{categories}}" range-key="name"
+            value="{{categoryIndex}}" bindchange="onCategoryChange">
+      <view class="picker">
+        所属菜系：{{form.categoryName || '点击选择'}}
+      </view>
+    </picker>
+
+    <input class="input" placeholder="菜品 ID（如 D09）" value="{{form.dishId}}"
+           bindinput="onId" />
+    <input class="input" placeholder="菜品名称（如 红烧肉）" value="{{form.name}}"
+           bindinput="onName" />
+    <input class="input" type="number" placeholder="兑换积分" value="{{form.integral}}"
+           bindinput="onIntegral" />
+    <input class="input" type="number" placeholder="库存数量" value="{{form.stock}}"
+           bindinput="onStock" />
+
+    <view class="img-row">
+      <view class="img-label">菜品图片</view>
+      <view class="img-preview" bindtap="onPickImg">
+        <image wx:if="{{form.imgPath}}" src="{{form.imgPath}}" mode="aspectFill"></image>
+        <view wx:else class="img-empty">
+          <text class="big">＋</text>
+          <text>点击上传</text>
+        </view>
+      </view>
+      <view class="img-actions" wx:if="{{form.imgPath}}">
+        <view class="link" bindtap="onClearImg">清除图片</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="onReset">清空</button>
+      <button class="btn btn-primary" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">所有菜品（{{list.length}}）</view>
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="empty">还没有菜品</view>
+    <view wx:else>
+      <view class="item" wx:for="{{list}}" wx:key="_id">
+        <view wx:if="{{item.imgPath}}" class="thumb"><image src="{{item.imgPath}}" mode="aspectFill"></image></view>
+        <view wx:else class="thumb thumb-emoji">{{item.emoji}}</view>
+        <view class="info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-meta">{{item.dishId}} · {{item.categoryName}} · {{item.integral}} 积分 · 库存 {{item.stock}}</view>
+        </view>
+        <view class="item-actions">
+          <text class="link" data-item="{{item}}" bindtap="onEdit">编辑</text>
+          <text class="link danger" data-id="{{item._id}}" bindtap="onDelete">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,76 @@
+<!--earn.wxml-->
+<view class="earn-page">
+  <view wx:if="{{isAdmin}}" class="admin-block">
+    <view class="ab-emoji">⚙️</view>
+    <view class="ab-title">管理员不能做任务哦</view>
+    <view class="ab-desc">你的工作是管理奖励、任务和审核申请</view>
+    <view class="ab-btn" bindtap="goAdmin">前往管理后台</view>
+  </view>
+
+  <block wx:else>
+    <view class="cute-header">
+      <view class="eh-row"><view class="emoji-avatar">💕</view></view>
+      <view class="integral-card">
+        <view class="ic-label">💎 我的积分</view>
+        <view class="coin-big">{{integral}}</view>
+        <view class="ic-tip">做任务攒积分 · 等管理员审核通过就能到账 ✨</view>
+      </view>
+    </view>
+
+    <view class="tabs">
+      <view class="tab {{tab==='wall'?'tab-active':''}}" bindtap="switchTab" data-v="wall">任务墙</view>
+      <view class="tab {{tab==='mine'?'tab-active':''}}" bindtap="switchTab" data-v="mine">申请记录 <text class="badge" wx:if="{{pendingMine > 0}}">{{pendingMine}}</text></view>
+    </view>
+
+    <!-- 任务墙 -->
+    <view wx:if="{{tab === 'wall'}}" class="wall">
+      <view wx:if="{{loading}}" class="empty">加载中...</view>
+      <view wx:elif="{{tasks.length === 0}}" class="empty">还没有任务，等管理员来添加吧 💕</view>
+      <view wx:else class="task-list">
+        <view class="task-card" wx:for="{{tasks}}" wx:key="_id">
+          <view class="tc-left">
+            <view class="tc-icon" style="background:{{item.color}}">{{item.icon}}</view>
+            <view class="tc-info">
+              <view class="tc-name">{{item.name}}</view>
+              <view class="tc-points">+{{item.integral}} 积分</view>
+            </view>
+          </view>
+          <view wx:if="{{!item.pending}}" class="tc-btn" data-task="{{item}}" data-who="{{userInfo.gender}}" bindtap="onApply">
+            {{userInfo.gender === 'boy' ? '完成！' : '完成！'}}
+          </view>
+          <view wx:else class="tc-pending">已申请</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 申请记录 -->
+    <view wx:else class="wall">
+      <view class="wall-head">
+        <text>📨 申请记录（{{requests.length}}）</text>
+        <text class="refresh" bindtap="load">刷新</text>
+      </view>
+      <view wx:if="{{loading}}" class="empty">加载中...</view>
+      <view wx:elif="{{requests.length === 0}}" class="empty">还没有申请记录</view>
+      <view wx:else class="req-list">
+        <view class="req-item" wx:for="{{requests}}" wx:key="_id">
+          <view class="req-left">
+            <view class="req-title">
+              <text class="who-tag {{item.performer}}">{{item.performerLabel}}</text>
+              <text>{{item.taskName}}</text>
+            </view>
+            <view class="req-time">{{item.timeText}}</view>
+          </view>
+          <view class="req-right">
+            <text class="req-integral">+{{item.integral}}</text>
+            <text class="req-status {{item.status}}">{{item.statusLabel}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="confetti-host" wx:if="{{confettiShow}}">
+    <view wx:for="{{confettiList}}" wx:key="*this" class="confetti" style="left:{{item.x}}rpx;animation-delay:{{item.delay}}ms;">{{item.emoji}}</view>
+  </view>
+  <view style="height:120rpx;"></view>
+</view>

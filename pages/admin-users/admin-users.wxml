@@ -1,0 +1,47 @@
+<!--admin-users.wxml-->
+<view class="au-page">
+  <view class="yellow-header">
+    <view class="yh-title">👥 用户管理</view>
+    <view class="yh-tip">共 {{users.length}} 个账号 · 任意账号都能登录管理后台</view>
+  </view>
+
+  <view class="au-list">
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{users.length === 0}}" class="empty">还没有账号</view>
+
+    <view wx:else>
+      <view class="au-card card" wx:for="{{users}}" wx:key="_id">
+        <view class="au-row">
+          <view class="au-avatar">
+            {{item.firstChar}}
+          </view>
+          <view class="au-info">
+            <view class="au-name">
+              {{item.username}}
+              <text class="badge badge-hot" wx:if="{{item.isSelf}}">我</text>
+            </view>
+            <view class="au-integral">积分：{{item.integral || 0}}</view>
+          </view>
+          <view class="au-actions">
+            <text class="link" data-id="{{item._id}}" data-username="{{item.username}}" data-integral="{{item.integral}}" bindtap="onEditIntegral">改积分</text>
+            <text class="link" data-id="{{item._id}}" data-username="{{item.username}}" bindtap="onResetPwd">改密</text>
+            <text class="link danger" data-id="{{item._id}}" data-username="{{item.username}}" data-is-self="{{item.isSelf}}" bindtap="onDelete" wx:if="{{!item.isSelf}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="au-add card">
+    <view class="card-title">➕ 添加新账号</view>
+    <input class="input" placeholder="账号（如 xiaoming）" value="{{form.username}}" bindinput="onUsername" />
+    <input class="input" password placeholder="密码（至少 6 位）" value="{{form.password}}" bindinput="onPassword" />
+    <input class="input" type="number" placeholder="初始积分" value="{{form.integral}}" bindinput="onIntegral" />
+    <button class="btn btn-primary btn-block" bindtap="onAdd" disabled="{{saving}}">
+      {{saving ? '添加中...' : '添加账号'}}
+    </button>
+    <view class="au-tip">💡 添加后该账号也能登录并管理后台，适合新增家人账号</view>
+  </view>
+
+  <view style="height:80rpx;"></view>
+</view>

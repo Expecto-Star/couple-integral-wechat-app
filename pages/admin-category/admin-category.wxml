@@ -1,0 +1,33 @@
+<!--admin-category.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">{{editing ? '编辑菜系' : '新增菜系'}}</view>
+    <input class="input" placeholder="菜系 ID（如 C04）" value="{{form.categoryId}}" bindinput="onId" />
+    <input class="input" placeholder="菜系名称（如 海鲜）" value="{{form.name}}"
+           bindinput="onName" />
+    <view class="btn-row">
+      <button class="btn btn-secondary" bindtap="onReset">清空</button>
+      <button class="btn btn-primary" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">已有菜系（{{list.length}}）</view>
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="empty">还没有菜系</view>
+    <view wx:else>
+      <view class="item" wx:for="{{list}}" wx:key="_id">
+        <view>
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-meta">{{item.categoryId}} · {{item.dishCount || 0}} 道菜</view>
+        </view>
+        <view class="item-actions">
+          <text class="link" data-item="{{item}}" bindtap="onEdit">编辑</text>
+          <text class="link danger" data-id="{{item._id}}" bindtap="onDelete">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
